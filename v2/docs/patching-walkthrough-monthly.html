@@ -200,7 +200,7 @@
 </tr>
 <tr>
 <td><code>DeadlineDaysHard</code></td>
-<td>14 days</td>
+<td>10 days</td>
 <td>Days <strong>after patch day</strong> before deferral is no longer allowed</td>
 </tr>
 <tr>
@@ -216,7 +216,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>Key difference from deadline mode:</strong> In monthly mode, deadline counters (<code>DeadlineDaysFocus</code>, <code>DeadlineDaysHard</code>) count from the <strong>patch day</strong>, not from when updates were first discovered. A user has 4 days after patch day before Focus is ignored, and 14 days after patch day before they lose the ability to defer — regardless of how long updates sat staged before the patch day.</p>
+<p><strong>Key difference from deadline mode:</strong> In monthly mode, deadline counters (<code>DeadlineDaysFocus</code>, <code>DeadlineDaysHard</code>) count from the <strong>patch day</strong>, not from when updates were first discovered. A user has 4 days after patch day before Focus is ignored, and 10 days after patch day before they lose the ability to defer — regardless of how long updates sat staged before the patch day.</p>
 </blockquote>
 <hr />
 <h2 id="example-scenario">Example Scenario<a class="heading-anchor" href="#example-scenario" aria-label="Link to this section">#</a></h2>
@@ -336,7 +336,7 @@
 <p><strong>In this example:</strong> The user has Focus enabled for a focused work block. The prompt appears anyway. The user sees it, defers 24 hours, and goes back to work.</p>
 </blockquote>
 <hr />
-<h2 id="april-1927-days-513-after-patch-day">April 19–27 (Days 5–13 After Patch Day)<a class="heading-anchor" href="#april-1927-days-513-after-patch-day" aria-label="Link to this section">#</a></h2>
+<h2 id="april-1923-days-59-after-patch-day">April 19–23 (Days 5–9 After Patch Day)<a class="heading-anchor" href="#april-1923-days-59-after-patch-day" aria-label="Link to this section">#</a></h2>
 <p>The user continues to defer. Each prompt shows the escalating count.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -355,34 +355,28 @@
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
-<td>Apr 22</td>
-<td>Day 8</td>
-<td>Pending: 8 · Deferred: 9</td>
+<td>Apr 21</td>
+<td>Day 7</td>
+<td>Pending: 7 · Deferred: 8</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
-<td>Apr 25</td>
-<td>Day 11</td>
-<td>Pending: 11 · Deferred: 12</td>
-<td>Defers 24 hrs</td>
-</tr>
-<tr>
-<td>Apr 27</td>
-<td>Day 13</td>
-<td>Pending: 13 · Deferred: 14</td>
+<td>Apr 23</td>
+<td>Day 9</td>
+<td>Pending: 9 · Deferred: 10</td>
 <td>Defers 24 hrs</td>
 </tr>
 </tbody>
 </table></div>
 <hr />
-<h2 id="april-28-day-14-after-patch-day--hard-deadline">April 28 (Day 14 After Patch Day) — Hard Deadline<a class="heading-anchor" href="#april-28-day-14-after-patch-day--hard-deadline" aria-label="Link to this section">#</a></h2>
-<p><code>DeadlineDaysHard</code> (14 days) is reached, measured from the patch day of April 14. <strong>The user can no longer defer.</strong></p>
+<h2 id="april-24-day-10-after-patch-day--hard-deadline">April 24 (Day 10 After Patch Day) — Hard Deadline<a class="heading-anchor" href="#april-24-day-10-after-patch-day--hard-deadline" aria-label="Link to this section">#</a></h2>
+<p><code>DeadlineDaysHard</code> (10 days) is reached, measured from the patch day of April 14. <strong>The user can no longer defer.</strong></p>
 <p><strong>What the user sees:</strong></p>
 <blockquote>
 <p><strong>Third Party Patcher</strong></p>
 <p>You have <strong>2 software updates</strong> that are ready to be installed.</p>
 <p>Installation is required — the maximum deferral deadline has been reached.</p>
-<p><em>(Infobox: Days Pending: 14 · Times Deferred: 14)</em></p>
+<p><em>(Infobox: Days Pending: 10 · Times Deferred: 11)</em></p>
 <p><strong>[Continue]</strong></p>
 </blockquote>
 <p>The <strong>Defer</strong> button is gone. The user must click <strong>Continue</strong>, or the 5-minute countdown expires and installation begins automatically.</p>
@@ -503,7 +497,7 @@ Thu Apr 16  ─── Day 2 ─────────────────�
 Fri Apr 17  ─── Day 3 ──────────────────────────────────── [Prompt: user defers]
 Sat Apr 18  ─── Day 4 — Focus deadline ─────────────────── [Prompt shown despite Focus]
           ...
-Mon Apr 28  ─── Day 14 — Hard deadline ─────────────────── [Defer button gone: install required]
+Fri Apr 24  ─── Day 10 — Hard deadline ─────────────────── [Defer button gone: install required]
 </code></pre>
 <hr />
 <h2 id="comparing-monthly-vs-deadline-based-mode">Comparing Monthly vs. Deadline-Based Mode<a class="heading-anchor" href="#comparing-monthly-vs-deadline-based-mode" aria-label="Link to this section">#</a></h2>
@@ -563,8 +557,8 @@ Mon Apr 28  ─── Day 14 — Hard deadline ───────────
 <li class="toc-l2"><a href="#april-15-day-1-after-patch-day--user-defers">April 15 (Day 1 After Patch Day) — User Defers</a></li>
 <li class="toc-l2"><a href="#april-1617-days-23-after-patch-day">April 16–17 (Days 2–3 After Patch Day)</a></li>
 <li class="toc-l2"><a href="#april-18-day-4-after-patch-day--focus-deadline">April 18 (Day 4 After Patch Day) — Focus Deadline</a></li>
-<li class="toc-l2"><a href="#april-1927-days-513-after-patch-day">April 19–27 (Days 5–13 After Patch Day)</a></li>
-<li class="toc-l2"><a href="#april-28-day-14-after-patch-day--hard-deadline">April 28 (Day 14 After Patch Day) — Hard Deadline</a></li>
+<li class="toc-l2"><a href="#april-1923-days-59-after-patch-day">April 19–23 (Days 5–9 After Patch Day)</a></li>
+<li class="toc-l2"><a href="#april-24-day-10-after-patch-day--hard-deadline">April 24 (Day 10 After Patch Day) — Hard Deadline</a></li>
 <li class="toc-l2"><a href="#what-installation-looks-like">What Installation Looks Like</a></li>
 <li class="toc-l2"><a href="#blocking-process-app-is-running-during-install">Blocking Process: App Is Running During Install</a></li>
 <li class="toc-l2"><a href="#the-next-months-cycle">The Next Month&#x27;s Cycle</a></li>

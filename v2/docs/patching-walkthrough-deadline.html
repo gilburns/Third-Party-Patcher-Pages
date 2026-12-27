@@ -184,7 +184,7 @@
 </tr>
 <tr>
 <td><code>DeadlineDaysHard</code></td>
-<td>14 days</td>
+<td>10 days</td>
 <td>Days pending before deferral is no longer allowed</td>
 </tr>
 <tr>
@@ -299,7 +299,7 @@
 <p><strong>In this example:</strong> The user sees the prompt mid-afternoon and defers 24 hours.</p>
 </blockquote>
 <hr />
-<h2 id="days-513--continued-deferrals">Days 5–13 — Continued Deferrals<a class="heading-anchor" href="#days-513--continued-deferrals" aria-label="Link to this section">#</a></h2>
+<h2 id="days-510--continued-deferrals">Days 5–10 — Continued Deferrals<a class="heading-anchor" href="#days-510--continued-deferrals" aria-label="Link to this section">#</a></h2>
 <p>The user continues to defer once per day. Each time the prompt appears with the updated count:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -316,31 +316,26 @@
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
-<td>Day 8</td>
-<td>Days Pending: 7 · Times Deferred: 7</td>
+<td>Day 7</td>
+<td>Days Pending: 6 · Times Deferred: 6</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
-<td>Day 11</td>
-<td>Days Pending: 10 · Times Deferred: 10</td>
-<td>Defers 24 hrs</td>
-</tr>
-<tr>
-<td>Day 13</td>
-<td>Days Pending: 12 · Times Deferred: 12</td>
+<td>Day 10</td>
+<td>Days Pending: 9 · Times Deferred: 9</td>
 <td>Defers 24 hrs</td>
 </tr>
 </tbody>
 </table></div>
 <hr />
-<h2 id="day-14--hard-deadline">Day 14 — Hard Deadline<a class="heading-anchor" href="#day-14--hard-deadline" aria-label="Link to this section">#</a></h2>
-<p>At Day 14, <code>DeadlineDaysHard</code> (14 days) is reached. <strong>The user can no longer defer.</strong></p>
+<h2 id="day-11--hard-deadline">Day 11 — Hard Deadline<a class="heading-anchor" href="#day-11--hard-deadline" aria-label="Link to this section">#</a></h2>
+<p>At Day 11, the updates have been pending for 10 days and <code>DeadlineDaysHard</code> (10 days) is reached. <strong>The user can no longer defer.</strong></p>
 <p><strong>What the user sees:</strong></p>
 <blockquote>
 <p><strong>Third Party Patcher</strong></p>
 <p>You have <strong>2 software updates</strong> that are ready to be installed.</p>
 <p>Installation is required — the maximum deferral deadline has been reached.</p>
-<p><em>(Infobox: Days Pending: 14 · Times Deferred: 13)</em></p>
+<p><em>(Infobox: Days Pending: 10 · Times Deferred: 10)</em></p>
 <p><strong>[Continue]</strong></p>
 </blockquote>
 <p>The <strong>Defer</strong> button is gone. The user must click <strong>Continue</strong> — or the 5-minute countdown will expire and installation will begin automatically.</p>
@@ -442,7 +437,7 @@ Day  2  ────────────────────────
 Day  3  ─────────────────────────── Focus active ──────────── [Auto-deferred, then user defers]
 Day  4  ─── Focus deadline ──────────────────────────────────── [Prompt shown despite Focus: user defers]
           ...
-Day 14  ─── Hard deadline ──────────────────────────────────── [Defer button gone: install required]
+Day 11  ─── Hard deadline ──────────────────────────────────── [Defer button gone: install required]
 </code></pre>
 <blockquote>
 <p><strong>Administrator note:</strong> The deferral count in <code>patcherreport deferrals</code> gives you a per-label record of every prompt the user was shown, what they did, and when. If a user claims they never saw a notification, this log is your source of truth.</p>
@@ -459,8 +454,8 @@ Day 14  ─── Hard deadline ────────────────
 <li class="toc-l2"><a href="#day-2--second-prompt-user-defers-again">Day 2 — Second Prompt (User Defers Again)</a></li>
 <li class="toc-l2"><a href="#day-3--focus--do-not-disturb-active">Day 3 — Focus / Do Not Disturb Active</a></li>
 <li class="toc-l2"><a href="#day-4--focus-deadline-reached">Day 4 — Focus Deadline Reached</a></li>
-<li class="toc-l2"><a href="#days-513--continued-deferrals">Days 5–13 — Continued Deferrals</a></li>
-<li class="toc-l2"><a href="#day-14--hard-deadline">Day 14 — Hard Deadline</a></li>
+<li class="toc-l2"><a href="#days-510--continued-deferrals">Days 5–10 — Continued Deferrals</a></li>
+<li class="toc-l2"><a href="#day-11--hard-deadline">Day 11 — Hard Deadline</a></li>
 <li class="toc-l2"><a href="#what-installation-looks-like">What Installation Looks Like</a></li>
 <li class="toc-l2"><a href="#blocking-process-app-is-running-during-install">Blocking Process: App Is Running During Install</a></li>
 <li class="toc-l2"><a href="#summary-deadline-based-timeline-at-a-glance">Summary: Deadline-Based Timeline at a Glance</a></li>
