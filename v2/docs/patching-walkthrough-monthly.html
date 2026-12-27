@@ -165,7 +165,7 @@
 </tr>
 <tr>
 <td><code>ApplyIntervalHours</code></td>
-<td>24 hours</td>
+<td>4 hours</td>
 <td>How often apply retries <em>after</em> the patch day passes</td>
 </tr>
 <tr>
@@ -470,7 +470,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>A skipped item is retried on the next apply attempt (24 hours later by default).</p>
+<p>A skipped item is retried on the next apply attempt (4 hours later by default).</p>
 <hr />
 <h2 id="the-next-months-cycle">The Next Month's Cycle<a class="heading-anchor" href="#the-next-months-cycle" aria-label="Link to this section">#</a></h2>
 <p>After April 28's successful install, the deferral count resets. The next patch day is the <strong>2nd Tuesday of May 2026 — May 12</strong>. From now until May 12, the cycle repeats:</p>
@@ -517,8 +517,8 @@ Fri Apr 24  ─── Day 10 — Hard deadline ───────────
 </tr>
 <tr>
 <td>User prompt frequency</td>
-<td>Daily after patch day</td>
-<td>Daily from when updates are staged</td>
+<td>Once on patch day, then when a deferral ends or every <code>ApplyIntervalHours</code> (4 hours)</td>
+<td>When a deferral ends, or every <code>ApplyIntervalHours</code> (4 hours) from when updates are staged</td>
 </tr>
 <tr>
 <td>Focus deadline counts from</td>

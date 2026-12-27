@@ -124,7 +124,7 @@
 
   <main class="docs-article" id="content">
     <h1>Patching Walkthrough: Deadline-Based Mode</h1>
-<p>Deadline-based patching is the <strong>default mode</strong> (<code>MonthlyPatchingCadenceEnabled = false</code>). The apply phase runs once per day whenever staged updates are waiting. Users can defer each prompt, but two escalating deadlines — a Focus deadline and a hard deadline — ensure updates are eventually installed regardless of deferral choices.</p>
+<p>Deadline-based patching is the <strong>default mode</strong> (<code>MonthlyPatchingCadenceEnabled = false</code>). While staged updates are waiting, the apply phase runs every 4 hours (<code>ApplyIntervalHours</code>), and as soon as a deferral ends. Users can defer each prompt, but two escalating deadlines — a Focus deadline and a hard deadline — ensure updates are eventually installed regardless of deferral choices.</p>
 <p>See also: <a href="patching-walkthrough-monthly.html">Patching Walkthrough: Monthly Cadence Mode</a></p>
 <hr />
 <h2 id="default-settings-for-this-mode">Default Settings for This Mode<a class="heading-anchor" href="#default-settings-for-this-mode" aria-label="Link to this section">#</a></h2>
@@ -429,7 +429,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>A skipped item will be retried on the next apply cycle (the following day, assuming defaults).</p>
+<p>A skipped item will be retried on the next apply cycle (4 hours later, assuming defaults).</p>
 <hr />
 <h2 id="summary-deadline-based-timeline-at-a-glance">Summary: Deadline-Based Timeline at a Glance<a class="heading-anchor" href="#summary-deadline-based-timeline-at-a-glance" aria-label="Link to this section">#</a></h2>
 <pre><code>Day  1  ─── Updates found and staged ──────────────────────── [First prompt: user defers]
