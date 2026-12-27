@@ -165,17 +165,22 @@
 <tr>
 <td><code>DeferralTimerDefault</code></td>
 <td>120 min (2 hrs)</td>
-<td>Default deferral duration when timer expires</td>
+<td>Pre-selected in the <strong>Defer for</strong> menu, and used when the timer expires</td>
 </tr>
 <tr>
 <td><code>DeferralTimerMenu</code></td>
 <td>30, 60, 120, 240, 480, 1440</td>
-<td>Minutes available in the Defer dropdown</td>
+<td>Minutes available in the <strong>Defer for</strong> menu</td>
 </tr>
 <tr>
 <td><code>DeferralTimerFocus</code></td>
 <td>60 min (1 hr)</td>
 <td>Auto-defer duration when Focus/DND is active</td>
+</tr>
+<tr>
+<td><code>DeferralPerAppEnabled</code></td>
+<td><code>true</code></td>
+<td>A checkbox on each app, so the user can defer some and install the rest</td>
 </tr>
 <tr>
 <td><code>DeadlineDaysFocus</code></td>
@@ -232,14 +237,36 @@
 <h2 id="day-1--first-prompt-user-defers">Day 1 — First Prompt (User Defers)<a class="heading-anchor" href="#day-1--first-prompt-user-defers" aria-label="Link to this section">#</a></h2>
 <p>Approximately 4 hours after staging, <code>apply</code> runs for the first time.</p>
 <p><strong>What the user sees:</strong></p>
-<p>A dialog appears in the center of the screen:</p>
+<p>A window appears in the center of the screen, listing each update with a checkbox:</p>
 <blockquote>
 <p><strong>Third Party Patcher</strong></p>
-<p>You have <strong>2 software updates</strong> that are ready to be installed. These updates have been pending for <strong>0 days</strong>.</p>
-<p><em>(Infobox: Days Pending: 0 · Times Deferred: 0)</em></p>
-<p><strong>[Defer ▾]</strong>    <strong>[Continue]</strong></p>
+<p>You have <strong>2 software updates</strong> ready to install. Uncheck any you’d like to put off.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>App</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☑</td>
+<td><strong>Google Chrome</strong><br>124.0.6367.207 → 125.0.6422.78</td>
+<td>Ready</td>
+</tr>
+<tr>
+<td>☑</td>
+<td><strong>Zoom</strong><br>6.2.11 → 6.3.0</td>
+<td>Open — will ask to quit</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Side panel:</em> <strong>Deferral Status</strong> — Days pending: 0 · User deferrals: 0 · Auto deferrals: 0 · <strong>Deadline</strong>: the date and time 10 days from now (Day 11, 9:05 AM)</p>
+<p><strong>Defer for</strong> [2 hr ▾]    <strong>[Defer All]</strong>    <strong>[Install All Now]</strong></p>
 <p><em>Timer: 5:00 counting down</em></p>
 </blockquote>
+<p>The <strong>Defer for</strong> menu offers 30 min, 1 hr, 2 hr, 4 hr, 8 hr and 24 hr, with 2 hr selected. Zoom is open, so it shows &quot;Open — will ask to quit&quot;: if it's still open when its turn comes, the user is asked to quit it (see <a href="#blocking-process-app-is-running-during-install">Blocking Process</a>).</p>
 <p><strong>User choices and outcomes:</strong></p>
 <div class="table-wrap"><table>
 <thead>
@@ -250,33 +277,37 @@
 </thead>
 <tbody>
 <tr>
-<td>Clicks <strong>Continue</strong></td>
-<td>Proceeds immediately to installation (see <a href="#what-installation-looks-like">Installation</a>)</td>
+<td>Clicks <strong>Install All Now</strong></td>
+<td>Both updates install in the same window (see <a href="#what-installation-looks-like">Installation</a>)</td>
 </tr>
 <tr>
-<td>Selects a duration and clicks <strong>Defer</strong></td>
-<td>Update postponed for chosen duration; prompt disappears</td>
+<td>Unchecks Zoom, then clicks <strong>Install 1 Now</strong></td>
+<td>Chrome installs now. Zoom stays in the list as <strong>Deferred · 2 hours</strong> (the time in <strong>Defer for</strong>) and isn't offered again until then. Counts as one user deferral</td>
+</tr>
+<tr>
+<td>Picks a time in <strong>Defer for</strong> and clicks <strong>Defer All</strong></td>
+<td>Both updates are postponed for that time; the window closes</td>
 </tr>
 <tr>
 <td>Does nothing (timer reaches 0:00)</td>
-<td>Automatically deferred <strong>2 hours</strong> (the <code>DeferralTimerDefault</code>); prompt dismisses itself</td>
+<td>Both are deferred <strong>2 hours</strong> (the <code>DeferralTimerDefault</code>), whatever is checked, and the window closes. Counts as an auto deferral</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>In this example:</strong> The user selects <strong>Defer — 24 hours</strong> from the dropdown and clicks Defer. The dialog closes. No installation occurs.</p>
+<p><strong>In this example:</strong> The user picks <strong>24 hr</strong> in <strong>Defer for</strong> and clicks <strong>Defer All</strong>. The window closes. No installation occurs.</p>
 </blockquote>
 <hr />
 <h2 id="day-2--second-prompt-user-defers-again">Day 2 — Second Prompt (User Defers Again)<a class="heading-anchor" href="#day-2--second-prompt-user-defers-again" aria-label="Link to this section">#</a></h2>
 <p>24 hours later, the deferral expires. On the next scheduler wake after expiry, <code>apply</code> runs again.</p>
-<p><strong>What the user sees:</strong> The same dialog, with updated infobox:</p>
+<p><strong>What the user sees:</strong> The same window. Its message adds &quot;They have been pending for <strong>1 day</strong>.&quot;, and the side panel shows:</p>
 <blockquote>
-<p><em>(Infobox: Days Pending: 1 · Times Deferred: 1)</em></p>
+<p><strong>Deferral Status</strong> — Days pending: 1 · User deferrals: 1 · Auto deferrals: 0</p>
 </blockquote>
 <blockquote>
-<p><strong>In this example:</strong> The user is busy and clicks <strong>Defer — 8 hours</strong>.</p>
+<p><strong>In this example:</strong> The user is busy, picks <strong>8 hr</strong> and clicks <strong>Defer All</strong>.</p>
 </blockquote>
-<p>8 hours later the deferral expires. Apply runs again. The user clicks <strong>Defer — 24 hours</strong>.</p>
+<p>8 hours later the deferral expires. Apply runs again. The user picks <strong>24 hr</strong> and clicks <strong>Defer All</strong>.</p>
 <hr />
 <h2 id="day-3--focus--do-not-disturb-active">Day 3 — Focus / Do Not Disturb Active<a class="heading-anchor" href="#day-3--focus--do-not-disturb-active" aria-label="Link to this section">#</a></h2>
 <p>The user has enabled Focus mode for a meeting. When <code>apply</code> runs and Focus is detected:</p>
@@ -292,7 +323,7 @@
 <p>At Day 4, <code>DeadlineDaysFocus</code> (4 days) is reached. From this point:</p>
 <ul>
 <li><strong>Focus/DND is ignored.</strong> Apply runs and shows the prompt even if the user has Focus active.</li>
-<li>The user can still click Defer — the hard deadline has not been reached yet.</li>
+<li>The user can still click <strong>Defer All</strong> — the hard deadline has not been reached yet.</li>
 </ul>
 <p><strong>What the user sees:</strong> The prompt is the same, but it will appear even during Focus or DND.</p>
 <blockquote>
@@ -300,48 +331,67 @@
 </blockquote>
 <hr />
 <h2 id="days-510--continued-deferrals">Days 5–10 — Continued Deferrals<a class="heading-anchor" href="#days-510--continued-deferrals" aria-label="Link to this section">#</a></h2>
-<p>The user continues to defer once per day. Each time the prompt appears with the updated count:</p>
+<p>The user continues to defer once per day with <strong>Defer All</strong>. Each time the prompt appears with the updated counts:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Day</th>
-<th>Infobox Shown</th>
+<th>Side Panel Shows</th>
 <th>User Action</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Day 5</td>
-<td>Days Pending: 4 · Times Deferred: 4</td>
+<td>Days pending: 4 · User deferrals: 5</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
 <td>Day 7</td>
-<td>Days Pending: 6 · Times Deferred: 6</td>
+<td>Days pending: 6 · User deferrals: 7</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
 <td>Day 10</td>
-<td>Days Pending: 9 · Times Deferred: 9</td>
+<td>Days pending: 9 · User deferrals: 10</td>
 <td>Defers 24 hrs</td>
 </tr>
 </tbody>
 </table></div>
+<p>Auto deferrals stay at 0: the Focus deferral on Day 3 isn't counted. With 7 days or less to go, the side panel also shows a badge such as &quot;<strong>6 days</strong> left to defer&quot;, which turns to a warning with 3 days or less.</p>
 <hr />
 <h2 id="day-11--hard-deadline">Day 11 — Hard Deadline<a class="heading-anchor" href="#day-11--hard-deadline" aria-label="Link to this section">#</a></h2>
 <p>At Day 11, the updates have been pending for 10 days and <code>DeadlineDaysHard</code> (10 days) is reached. <strong>The user can no longer defer.</strong></p>
 <p><strong>What the user sees:</strong></p>
 <blockquote>
 <p><strong>Third Party Patcher</strong></p>
-<p>You have <strong>2 software updates</strong> that are ready to be installed.</p>
-<p>Installation is required — the maximum deferral deadline has been reached.</p>
-<p><em>(Infobox: Days Pending: 10 · Times Deferred: 10)</em></p>
-<p><strong>[Continue]</strong></p>
+<p>You have <strong>2 software updates</strong> ready to install.</p>
+<p><strong>Installation is required</strong> — the maximum deferral deadline has been reached.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Chrome</strong><br>124.0.6367.207 → 125.0.6422.78</td>
+<td>Ready</td>
+</tr>
+<tr>
+<td><strong>Zoom</strong><br>6.2.11 → 6.3.0</td>
+<td>Open — will ask to quit</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Side panel:</em> <strong>Deferral Status</strong> — Days pending: 10 · User deferrals: 11 · Auto deferrals: 0 · badge: <strong>Deferral deadline passed</strong></p>
+<p><strong>[Install Now]</strong></p>
 </blockquote>
-<p>The <strong>Defer</strong> button is gone. The user must click <strong>Continue</strong> — or the 5-minute countdown will expire and installation will begin automatically.</p>
+<p>The checkboxes, the <strong>Defer for</strong> menu and <strong>Defer All</strong> are gone. The user must click <strong>Install Now</strong>, or the 5-minute countdown expires and installation begins automatically.</p>
 <hr />
 <h2 id="what-installation-looks-like">What Installation Looks Like<a class="heading-anchor" href="#what-installation-looks-like" aria-label="Link to this section">#</a></h2>
-<p>When the user clicks <strong>Continue</strong> (or the hard deadline fires), the progress window appears:</p>
+<p>When the user clicks <strong>Install All Now</strong> or <strong>Install Now</strong> (or the countdown runs out at the hard deadline), the same window turns into the progress list:</p>
 <blockquote>
 <p><strong>Third Party Patcher</strong></p>
 <p>There are <strong>2 updates</strong> waiting.</p>
@@ -403,7 +453,7 @@
 <blockquote>
 <p><strong>Google Chrome Update Paused</strong></p>
 <p>Google Chrome needs to be updated, but <strong>Google Chrome</strong> is currently running.</p>
-<p>Please save your work and quit Google Chrome before the timer expires, or click <strong>Skip</strong> to postpone this update.</p>
+<p>Please save your work and quit Google Chrome before the timer expires, or click <strong>Skip Update</strong> to postpone this update.</p>
 <p><em>Timer: 2:00 counting down</em></p>
 <p><strong>[Skip Update]</strong>    <strong>[Quit Google Chrome]</strong></p>
 </blockquote>
@@ -437,7 +487,7 @@ Day  2  ────────────────────────
 Day  3  ─────────────────────────── Focus active ──────────── [Auto-deferred, then user defers]
 Day  4  ─── Focus deadline ──────────────────────────────────── [Prompt shown despite Focus: user defers]
           ...
-Day 11  ─── Hard deadline ──────────────────────────────────── [Defer button gone: install required]
+Day 11  ─── Hard deadline ──────────────────────────────────── [Defer All gone: install required]
 </code></pre>
 <blockquote>
 <p><strong>Administrator note:</strong> The deferral count in <code>patcherreport deferrals</code> gives you a per-label record of every prompt the user was shown, what they did, and when. If a user claims they never saw a notification, this log is your source of truth.</p>

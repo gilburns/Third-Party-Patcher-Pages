@@ -181,17 +181,27 @@
 <tr>
 <td><code>DeferralTimerDefault</code></td>
 <td>120 min (2 hrs)</td>
-<td>Default deferral duration when timer expires</td>
+<td>Pre-selected in the <strong>Defer for</strong> menu, and used when the timer expires</td>
 </tr>
 <tr>
 <td><code>DeferralTimerMenu</code></td>
 <td>30, 60, 120, 240, 480, 1440</td>
-<td>Minutes available in the Defer dropdown</td>
+<td>Minutes available in the <strong>Defer for</strong> menu</td>
 </tr>
 <tr>
 <td><code>DeferralTimerFocus</code></td>
 <td>60 min (1 hr)</td>
 <td>Auto-defer duration when Focus/DND is active</td>
+</tr>
+<tr>
+<td><code>DeferralPerAppEnabled</code></td>
+<td><code>true</code></td>
+<td>A checkbox on each app, so the user can defer some and install the rest</td>
+</tr>
+<tr>
+<td><code>AggressivePatchDayDeferral</code></td>
+<td><code>true</code></td>
+<td>On patch day, caps the <strong>Defer for</strong> menu by how much of the day is left</td>
 </tr>
 <tr>
 <td><code>DeadlineDaysFocus</code></td>
@@ -253,15 +263,37 @@
 </blockquote>
 <hr />
 <h2 id="patch-day-tuesday-april-14">Patch Day: Tuesday, April 14<a class="heading-anchor" href="#patch-day-tuesday-april-14" aria-label="Link to this section">#</a></h2>
-<p>On the first scheduler wake on or after the patch day, <code>apply</code> runs and the deferral prompt appears.</p>
-<p><strong>What the user sees:</strong></p>
+<p>On the first scheduler wake on or after the patch day, <code>apply</code> runs and the deferral window appears, listing each update with a checkbox.</p>
+<p><strong>What the user sees (9:00 AM):</strong></p>
 <blockquote>
 <p><strong>Third Party Patcher</strong></p>
-<p>You have <strong>2 software updates</strong> that are ready to be installed.</p>
-<p><em>(Infobox: Days Pending: 0 · Times Deferred: 0)</em></p>
-<p><strong>[Defer ▾]</strong>    <strong>[Continue]</strong></p>
+<p>You have <strong>2 software updates</strong> ready to install. Uncheck any you’d like to put off.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>App</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☑</td>
+<td><strong>Google Chrome</strong><br>124.0.6367.207 → 125.0.6422.78</td>
+<td>Ready</td>
+</tr>
+<tr>
+<td>☑</td>
+<td><strong>Zoom</strong><br>6.2.11 → 6.3.0</td>
+<td>Open — will ask to quit</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Side panel:</em> <strong>Deferral Status</strong> — Days pending: 0 · User deferrals: 0 · Auto deferrals: 0 · <strong>Deadline</strong>: Fri, Apr 24, 12:00 AM</p>
+<p><strong>Defer for</strong> [2 hr ▾]    <strong>[Defer All]</strong>    <strong>[Install All Now]</strong></p>
 <p><em>Timer: 5:00 counting down</em></p>
 </blockquote>
+<p>On patch day, <code>AggressivePatchDayDeferral</code> caps the <strong>Defer for</strong> menu by how much of the day is left. With more than 6 hours to go it offers only <strong>30 min</strong>, <strong>1 hr</strong> and <strong>2 hr</strong>. The cap drops to 1 hr with 6 hours left, 30 min with 3 hours left, and shorter after that. From the next day the full menu, up to 24 hr, is back.</p>
 <p><strong>User choices and outcomes:</strong></p>
 <div class="table-wrap"><table>
 <thead>
@@ -272,34 +304,37 @@
 </thead>
 <tbody>
 <tr>
-<td>Clicks <strong>Continue</strong></td>
-<td>Proceeds immediately to installation</td>
+<td>Clicks <strong>Install All Now</strong></td>
+<td>Both updates install in the same window</td>
 </tr>
 <tr>
-<td>Selects a duration and clicks <strong>Defer</strong></td>
-<td>Update postponed for chosen duration</td>
+<td>Unchecks Zoom, then clicks <strong>Install 1 Now</strong></td>
+<td>Chrome installs now. Zoom stays in the list as <strong>Deferred · 2 hours</strong> (the time in <strong>Defer for</strong>) and isn't offered again until then. Counts as one user deferral</td>
+</tr>
+<tr>
+<td>Picks a time in <strong>Defer for</strong> and clicks <strong>Defer All</strong></td>
+<td>Both updates are postponed for that time; the window closes</td>
 </tr>
 <tr>
 <td>Does nothing (timer reaches 0:00)</td>
-<td>Automatically deferred <strong>2 hours</strong> (the <code>DeferralTimerDefault</code>); prompt dismisses itself</td>
+<td>Both are deferred <strong>2 hours</strong> (the <code>DeferralTimerDefault</code>), whatever is checked, and the window closes. Counts as an auto deferral</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>In this example:</strong> The user is heading into a morning meeting, selects <strong>Defer — 24 hours</strong>, and clicks Defer.</p>
+<p><strong>In this example:</strong> The user is heading into a morning meeting, keeps <strong>2 hr</strong> and clicks <strong>Defer All</strong>. At 11:00 AM the window returns (User deferrals: 1) and they defer <strong>2 hr</strong> again, then close their laptop for an offsite afternoon. Nothing prompts while the Mac is asleep.</p>
 </blockquote>
 <hr />
 <h2 id="april-15-day-1-after-patch-day--user-defers">April 15 (Day 1 After Patch Day) — User Defers<a class="heading-anchor" href="#april-15-day-1-after-patch-day--user-defers" aria-label="Link to this section">#</a></h2>
-<p>24 hours later, the deferral expires. <code>apply</code> runs again.</p>
-<p><strong>What the user sees:</strong></p>
+<p>The user opens the laptop at 9:00 AM. The deferral has long expired, so <code>apply</code> runs on the first scheduler wake.</p>
+<p><strong>What the user sees:</strong> The same window, with the full <strong>Defer for</strong> menu (30 min to 24 hr). Its message adds &quot;They have been pending for <strong>1 day</strong>.&quot;, and the side panel shows:</p>
 <blockquote>
-<p><em>(Infobox: Days Pending: 1 · Times Deferred: 1)</em></p>
-<p><strong>[Defer ▾]</strong>    <strong>[Continue]</strong></p>
+<p><strong>Deferral Status</strong> — Days pending: 1 · User deferrals: 2 · Auto deferrals: 0</p>
 </blockquote>
 <blockquote>
-<p><strong>In this example:</strong> The user sees the prompt, selects <strong>Defer — 8 hours</strong>, and clicks Defer.</p>
+<p><strong>In this example:</strong> The user picks <strong>8 hr</strong> and clicks <strong>Defer All</strong>.</p>
 </blockquote>
-<p>8 hours later, the deferral expires. Apply runs again in the afternoon. The user defers <strong>24 hours</strong> again.</p>
+<p>8 hours later, at 5:00 PM, the deferral expires and the window returns. The user picks <strong>24 hr</strong> and clicks <strong>Defer All</strong>.</p>
 <hr />
 <h2 id="april-1617-days-23-after-patch-day">April 16–17 (Days 2–3 After Patch Day)<a class="heading-anchor" href="#april-1617-days-23-after-patch-day" aria-label="Link to this section">#</a></h2>
 <p>The user continues to defer once per day. The scheduler respects each deferral and waits the full duration before prompting again.</p>
@@ -307,23 +342,24 @@
 <thead>
 <tr>
 <th>Date</th>
-<th>Infobox Shown</th>
+<th>Side Panel Shows</th>
 <th>User Action</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Apr 16</td>
-<td>Days Pending: 2 · Times Deferred: 3</td>
+<td>Days pending: 2 · User deferrals: 4</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
 <td>Apr 17</td>
-<td>Days Pending: 3 · Times Deferred: 4</td>
+<td>Days pending: 3 · User deferrals: 5</td>
 <td>Defers 24 hrs</td>
 </tr>
 </tbody>
 </table></div>
+<p>From April 17, with 7 days or less to go, the side panel also shows a badge such as &quot;<strong>6 days</strong> left to defer&quot;, which turns to a warning with 3 days or less.</p>
 <hr />
 <h2 id="april-18-day-4-after-patch-day--focus-deadline">April 18 (Day 4 After Patch Day) — Focus Deadline<a class="heading-anchor" href="#april-18-day-4-after-patch-day--focus-deadline" aria-label="Link to this section">#</a></h2>
 <p><code>DeadlineDaysFocus</code> (4 days) is reached, measured from the patch day of April 14.</p>
@@ -343,7 +379,7 @@
 <tr>
 <th>Date</th>
 <th>Days After Patch Day</th>
-<th>Infobox</th>
+<th>Side Panel</th>
 <th>User Action</th>
 </tr>
 </thead>
@@ -351,38 +387,57 @@
 <tr>
 <td>Apr 19</td>
 <td>Day 5</td>
-<td>Pending: 5 · Deferred: 6</td>
+<td>Days pending: 5 · User deferrals: 7</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
 <td>Apr 21</td>
 <td>Day 7</td>
-<td>Pending: 7 · Deferred: 8</td>
+<td>Days pending: 7 · User deferrals: 9</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
 <td>Apr 23</td>
 <td>Day 9</td>
-<td>Pending: 9 · Deferred: 10</td>
+<td>Days pending: 9 · User deferrals: 11</td>
 <td>Defers 24 hrs</td>
 </tr>
 </tbody>
 </table></div>
+<p>Auto deferrals stay at 0 throughout: Focus deferrals aren't counted.</p>
 <hr />
 <h2 id="april-24-day-10-after-patch-day--hard-deadline">April 24 (Day 10 After Patch Day) — Hard Deadline<a class="heading-anchor" href="#april-24-day-10-after-patch-day--hard-deadline" aria-label="Link to this section">#</a></h2>
 <p><code>DeadlineDaysHard</code> (10 days) is reached, measured from the patch day of April 14. <strong>The user can no longer defer.</strong></p>
 <p><strong>What the user sees:</strong></p>
 <blockquote>
 <p><strong>Third Party Patcher</strong></p>
-<p>You have <strong>2 software updates</strong> that are ready to be installed.</p>
-<p>Installation is required — the maximum deferral deadline has been reached.</p>
-<p><em>(Infobox: Days Pending: 10 · Times Deferred: 11)</em></p>
-<p><strong>[Continue]</strong></p>
+<p>You have <strong>2 software updates</strong> ready to install.</p>
+<p><strong>Installation is required</strong> — the maximum deferral deadline has been reached.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Chrome</strong><br>124.0.6367.207 → 125.0.6422.78</td>
+<td>Ready</td>
+</tr>
+<tr>
+<td><strong>Zoom</strong><br>6.2.11 → 6.3.0</td>
+<td>Open — will ask to quit</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Side panel:</em> <strong>Deferral Status</strong> — Days pending: 10 · User deferrals: 12 · Auto deferrals: 0 · badge: <strong>Deferral deadline passed</strong></p>
+<p><strong>[Install Now]</strong></p>
 </blockquote>
-<p>The <strong>Defer</strong> button is gone. The user must click <strong>Continue</strong>, or the 5-minute countdown expires and installation begins automatically.</p>
+<p>The checkboxes, the <strong>Defer for</strong> menu and <strong>Defer All</strong> are gone. The user must click <strong>Install Now</strong>, or the 5-minute countdown expires and installation begins automatically.</p>
 <hr />
 <h2 id="what-installation-looks-like">What Installation Looks Like<a class="heading-anchor" href="#what-installation-looks-like" aria-label="Link to this section">#</a></h2>
-<p>When the user clicks <strong>Continue</strong>, the progress window appears:</p>
+<p>When the user clicks <strong>Install All Now</strong> or <strong>Install Now</strong> (or the countdown runs out at the hard deadline), the same window turns into the progress list:</p>
 <blockquote>
 <p><strong>Third Party Patcher</strong></p>
 <p>There are <strong>2 updates</strong> waiting.</p>
@@ -444,7 +499,7 @@
 <blockquote>
 <p><strong>Zoom Update Paused</strong></p>
 <p>Zoom needs to be updated, but <strong>Zoom</strong> is currently running.</p>
-<p>Please save your work and quit Zoom before the timer expires, or click <strong>Skip</strong> to postpone this update.</p>
+<p>Please save your work and quit Zoom before the timer expires, or click <strong>Skip Update</strong> to postpone this update.</p>
 <p><em>Timer: 2:00 counting down</em></p>
 <p><strong>[Skip Update]</strong>    <strong>[Quit Zoom]</strong></p>
 </blockquote>
@@ -491,13 +546,13 @@ Fri Apr 10  ─  patch day has not arrived yet.             (user sees nothing)
 Sat Apr 11  ─                                             (user sees nothing)
 Sun Apr 12  ─                                             (user sees nothing)
 Mon Apr 13  ─                                             (user sees nothing)
-Tue Apr 14  ─── PATCH DAY ─────────────────────────────── [First prompt: auto-deferred]
+Tue Apr 14  ─── PATCH DAY ─────────────────────────────── [Prompts: user defers 2 hr, twice]
 Wed Apr 15  ─── Day 1 after patch day ──────────────────── [Prompt: user defers]
 Thu Apr 16  ─── Day 2 ──────────────────────────────────── [Prompt: user defers]
 Fri Apr 17  ─── Day 3 ──────────────────────────────────── [Prompt: user defers]
 Sat Apr 18  ─── Day 4 — Focus deadline ─────────────────── [Prompt shown despite Focus]
           ...
-Fri Apr 24  ─── Day 10 — Hard deadline ─────────────────── [Defer button gone: install required]
+Fri Apr 24  ─── Day 10 — Hard deadline ─────────────────── [Defer All gone: install required]
 </code></pre>
 <hr />
 <h2 id="comparing-monthly-vs-deadline-based-mode">Comparing Monthly vs. Deadline-Based Mode<a class="heading-anchor" href="#comparing-monthly-vs-deadline-based-mode" aria-label="Link to this section">#</a></h2>
