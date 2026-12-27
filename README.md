@@ -10,7 +10,7 @@ Screenshots in `assets/img/` are sourced from the [project wiki](https://github.
 
 `v2/` is a self-contained preview of the version 2 site, linked from the banner on the current page. It has its own copy of the CSS, JS and images, and uses only relative links, so its contents can later be moved to the repository root to replace the version 1 page.
 
-- `v2/index.html` is the hand-written landing page. Screenshots still to be captured are drawn as dashed placeholders that name the file to add.
+- `v2/index.html` is the hand-written landing page. Its screenshots are in `v2/assets/img/screenshots/`, alongside the ones the docs use.
 - `v2/docs/` is generated from the project wiki. Don't edit it by hand: edit the wiki and rebuild.
 
 ```bash
