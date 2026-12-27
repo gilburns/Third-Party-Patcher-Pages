@@ -760,3 +760,45 @@ p { margin: 0; }
 
 .lightbox-close svg { width: 18px; height: 18px; }
 .lightbox-close:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* ---------- Version 2 announcement ---------- */
+
+.v2-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, var(--blue-700), var(--blue-500));
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}
+.v2-banner:hover { text-decoration: none; }
+.v2-banner-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.v2-banner-text { opacity: 0.95; }
+.v2-banner-cta { font-weight: 650; white-space: nowrap; }
+.v2-banner:hover .v2-banner-cta { text-decoration: underline; }
+
+.v2-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 650;
+  color: #fff;
+  background: var(--blue-500);
+}
+.v2-pill:hover { background: var(--blue-600); text-decoration: none; }
