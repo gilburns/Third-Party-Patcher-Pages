@@ -262,7 +262,7 @@
 <p>Default: <strong>4 days</strong></p>
 <h3 id="hard-deadline-deadlinedayshard">Hard Deadline (<code>DeadlineDaysHard</code>)<a class="heading-anchor" href="#hard-deadline-deadlinedayshard" aria-label="Link to this section">#</a></h3>
 <p>Once a pending update has been waiting for <code>DeadlineDaysHard</code> days, deferral is removed entirely. At the next apply cycle, the update is applied regardless of blocking processes or user interaction. No dialog is shown.</p>
-<p>Default: <strong>14 days</strong></p>
+<p>Default: <strong>10 days</strong></p>
 <hr />
 <h2 id="how-days-pending-is-counted">How &quot;Days Pending&quot; Is Counted<a class="heading-anchor" href="#how-days-pending-is-counted" aria-label="Link to this section">#</a></h2>
 <p>The deadline counter measures how long a specific update has been pending for the user.</p>
@@ -276,8 +276,8 @@
 <pre><code>Day 0:  Update staged, first apply attempt → user defers
 Day 1–4: User can defer; Focus auto-deferral active
 Day 5:  Focus deadline passed → Focus auto-deferral disabled, user always prompted
-Day 6–14: User can still manually defer
-Day 14+: Hard deadline → no more deferral, update applied at next cycle
+Day 6–10: User can still manually defer
+Day 10+: Hard deadline → no more deferral, update applied at next cycle
 </code></pre>
 <p><img src="../assets/img/screenshots/deadline-no-remaining.png" alt="deadline no remaining time" loading="lazy" class="zoomable"></p>
 <hr />

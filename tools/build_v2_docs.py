@@ -3,9 +3,10 @@
 
 Reads the Markdown pages of the Third-Party-Patcher wiki checkout and writes
 static, self-contained HTML pages to v2/docs/. Screenshots the wiki refers to
-are copied to v2/assets/img/screenshots/. An image the wiki refers to but that
-does not exist yet is drawn as a labelled placeholder, so it can be captured
-and dropped in later.
+are copied to v2/assets/img/screenshots/ unless a file of that name is already
+there: a screenshot placed there directly is never overwritten or deleted. An
+image found in neither place is drawn as a labelled placeholder, so it can be
+captured and dropped in later.
 
 Usage (from the repository root):
 
@@ -122,7 +123,7 @@ def make_renderer() -> MarkdownIt:
         if src.startswith("screenshots/"):
             name = src.split("/", 1)[1]
             env["images"].add(name)
-            if not (env["wiki"] / "screenshots" / name).exists():
+            if not (env["wiki"] / "screenshots" / name).exists() and not (SHOTS_OUT / name).exists():
                 env["missing"].append((env["page"], name))
                 return (
                     '<span class="img-placeholder" role="img" aria-label="'
@@ -419,13 +420,16 @@ def main() -> int:
     for page in pages:
         (DOCS_OUT / page_file(page.name)).write_text(page_html(page, groups, order))
 
-    if SHOTS_OUT.exists():
-        shutil.rmtree(SHOTS_OUT)
-    SHOTS_OUT.mkdir(parents=True)
+    # Screenshots already in v2/ win: they may be newer version 2 captures
+    # than the wiki's, so only ones not there yet are copied from the wiki,
+    # and nothing is ever deleted.
+    SHOTS_OUT.mkdir(parents=True, exist_ok=True)
+    copied = 0
     for name in sorted(env["images"]):
-        src = wiki / "screenshots" / name
-        if src.exists():
-            shutil.copy2(src, SHOTS_OUT / name)
+        src, dest = wiki / "screenshots" / name, SHOTS_OUT / name
+        if src.exists() and not dest.exists():
+            shutil.copy2(src, dest)
+            copied += 1
 
     # Report links whose page or anchor doesn't exist.
     by_name = {p.name: p for p in pages}
@@ -437,7 +441,7 @@ def main() -> int:
                 broken.append((page.name, f"{target}#{anchor}" if anchor else target))
 
     print(f"Wrote {len(pages)} pages to {DOCS_OUT.relative_to(REPO)}/ "
-          f"and {len(list(SHOTS_OUT.iterdir()))} screenshots.")
+          f"and copied {copied} new screenshots.")
     for page_name, name in env["missing"]:
         print(f"  placeholder: {page_name} -> screenshots/{name}")
     for page_name, link in broken:

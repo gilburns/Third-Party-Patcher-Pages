@@ -20,4 +20,4 @@ python3 -m venv .venv
 .venv/bin/python tools/build_v2_docs.py /path/to/Third-Party-Patcher.wiki
 ```
 
-The build copies the screenshots the wiki uses into `v2/assets/img/screenshots/`, draws a placeholder for any it can't find, and lists placeholders and broken links when it finishes.
+The build copies the screenshots the wiki uses into `v2/assets/img/screenshots/` only when a file of that name isn't already there, so v2 screenshots you drop in directly are never overwritten. It draws a placeholder for any image it can't find in either place, and lists placeholders and broken links when it finishes. Pages in `v2/docs/` are rewritten on every build, so changes to them belong in the wiki.
