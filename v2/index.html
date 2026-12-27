@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Third Party Patcher 2 (preview) — MDM-agnostic macOS patching</title>
+<meta name="description" content="A preview of Third Party Patcher version 2: native prompts, per-app deferral, app removal, rollback, battery and metered-network gating, and more.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v11.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M7.5 10.5 12 15l4.5-4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      Third Party Patcher <span class="version-pill">v2 preview</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="#whats-new">What's new</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#apps">User apps</a>
+      <a href="#install">Install</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="https://thirdpartypatcher.org/">Version 1</a>
+      <div class="nav-cta">
+        <a class="button primary small" href="https://github.com/gilburns/Third-Party-Patcher">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="preview-strip" role="note">
+  <div class="container">
+    <strong>Version 2 is still in development.</strong> Features, defaults and documentation on these pages are being worked on and are subject to change before release.
+    For the current release, see the <a href="https://thirdpartypatcher.org/">version 1 site</a>.
+  </div>
+</div>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="badges">
+          <span class="version-pill">Version 2 · coming soon</span>
+        </div>
+        <h1>Third-party patching for macOS,<br><span class="accent">without the babysitting.</span></h1>
+        <p class="hero-sub">
+          Third Party Patcher discovers installed apps, checks for updates, stages installers in the
+          background, and applies them on a schedule you control. Version 2 draws its own native prompts,
+          lets users defer app by app, and adds app removal, rollback, and smarter gating on battery and
+          metered networks. MDM-agnostic, and built on <a href="https://github.com/Installomator/Installomator">Installomator</a>.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary large" href="docs/index.html">Read the version 2 docs</a>
+          <a class="button secondary large" href="#whats-new">What's new</a>
+          <a class="button secondary large" href="https://github.com/gilburns/Third-Party-Patcher/releases/latest">Current release (v1)</a>
+        </div>
+        <p class="hero-meta">Free &amp; open source · MIT licensed · Signed &amp; notarized .pkg for MDM deployment</p>
+      </div>
+
+      <div class="hero-shot">
+        <div class="shot-placeholder tall" role="img" aria-label="Screenshot placeholder: Available Software — Applications pane (version 2)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="1.6"/></svg><strong>Screenshot to capture</strong><span>Available Software — Applications pane (version 2)</span><code>v2/assets/img/available-software-overview.png</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tracker-band" id="tracker">
+    <div class="container">
+      <a class="tracker-callout" href="https://installomatortracker.org">
+        <span class="tracker-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 15l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 8H18v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="tracker-copy">
+          <span class="eyebrow">Update Tracker</span>
+          <strong>See what you could have automatically patched today</strong>
+          <span class="tracker-sub">A live feed of new app versions found by Installomator labels, with per-app version history and search.</span>
+        </span>
+        <span class="button primary tracker-button">
+          Open the tracker
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="whats-new" style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What's new in version 2</span>
+        <h2>More control for IT, fewer surprises for users</h2>
+        <p>Highlights of what's coming. Each links to its documentation page, which is still being written alongside the code.</p>
+      </div>
+
+      <div class="new-grid">
+        <a class="new-card" href="docs/user-prompts.html">
+          <h3>Native prompts, no swiftDialog</h3>
+          <p>Every window and notification is drawn by PatcherNotifier, installed with the package. Nothing extra to deploy, and countdowns only start once a window is actually on screen.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+        <a class="new-card" href="docs/user-prompts.html#deferring-individual-apps">
+          <h3>Per-app deferral</h3>
+          <p>One window lists every pending update with a checkbox per app, so users can install some now and defer the rest.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+        <a class="new-card" href="docs/app-removal.html">
+          <h3>App removal</h3>
+          <p>List apps your organization doesn't allow. Patcher finds every copy, verifies it, and reports or removes it. Starts in report-only mode.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+        <a class="new-card" href="docs/rollback.html">
+          <h3>Rollback</h3>
+          <p>Keep the previous installer of mission-critical apps. If an update breaks one, roll it back and hold it there within one scheduler cycle.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+        <a class="new-card" href="docs/preference-keys.html#battery-power">
+          <h3>Battery &amp; metered-network gating</h3>
+          <p>Skip downloads and installs on battery or on a personal hotspot / Low Data Mode network, with configurable phases and thresholds.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+        <a class="new-card" href="docs/patchermenu.html#installing-one-update-now">
+          <h3>Install one update now</h3>
+          <p>Users can install a single pending update straight from PatcherMenu or from its page in Available Software.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+        <a class="new-card" href="docs/available-software.html#links-to-a-screen">
+          <h3>tpp:// links</h3>
+          <p>Open Available Software at a pane or app from a link, a notification, or the PatcherMenu info buttons.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+        <a class="new-card" href="docs/preference-keys.html#post-apply-command">
+          <h3>Post-apply command</h3>
+          <p>Run a command of your own after installs, such as <code>jamf recon</code>, at most once per cycle.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+        <a class="new-card" href="docs/installation.html#uninstalling">
+          <h3>Built-in uninstaller</h3>
+          <p><code>tpp-uninstall</code> stops and removes everything the package installs, in every logged-in session, with an option to keep data.</p>
+          <span class="new-more">Read more →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Four phases, each on its own schedule</h2>
+        <p>A lightweight <code>LaunchDaemon</code> wakes <code>patcherscheduler</code> every 10 minutes. Each wake is cheap — it exits in milliseconds when nothing is due — and every phase can also be triggered on demand from the command line or from the user-facing apps.</p>
+      </div>
+
+      <div class="phase-grid">
+        <div class="phase-card">
+          <div class="phase-num">01 · SCAN</div>
+          <h3>Discover</h3>
+          <p>Evaluates Installomator labels to find every installed third-party app on the Mac.</p>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">02 · CHECK</div>
+          <h3>Compare</h3>
+          <p>Looks up the latest available version for each app and flags what needs updating.</p>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">03 · STAGE</div>
+          <h3>Download</h3>
+          <p>Downloads and validates installers in the background — no interruption, no waiting.</p>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">04 · APPLY</div>
+          <h3>Install</h3>
+          <p>Installs staged updates, prompting the user only if a blocking process is running.</p>
+        </div>
+      </div>
+
+      <div class="daemon-note">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5v5l3.2 1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Default intervals: Scan every 30 days; Check, Stage and Apply every 4 hours — plus an optional monthly patching cadence that gates Apply to a specific weekday, like the second Tuesday of the month. Every interval is configurable. See <a href="docs/scheduling.html">Scheduling</a>.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apps" style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">User-facing apps</span>
+        <h2>Built for IT — and for the people using the Mac</h2>
+        <p>Two optional apps give end users visibility and choice, without giving up MDM control.</p>
+      </div>
+
+      <div class="showcase">
+        <div class="showcase-card">
+          <div class="showcase-shot">
+            <div class="shot-placeholder" role="img" aria-label="Screenshot placeholder: PatcherMenu popover (version 2)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="1.6"/></svg><strong>Screenshot to capture</strong><span>PatcherMenu popover (version 2)</span><code>v2/assets/img/patchermenu-overview.png</code></div>
+          </div>
+          <div class="showcase-body">
+            <h3>PatcherMenu</h3>
+            <p>An optional menu bar app that gives users real-time visibility into patch status. The icon updates automatically when updates are staged or pending.</p>
+            <ul class="showcase-list">
+              <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pending updates and pending downloads at a glance</li>
+              <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install a single update now, right from its row</li>
+              <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Deadline countdown and live phase activity</li>
+              <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Enabled with a single preference key, fully MDM-configurable</li>
+            </ul>
+            <a class="showcase-link" href="docs/patchermenu.html">PatcherMenu docs →</a>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <div class="showcase-shot">
+            <div class="shot-placeholder" role="img" aria-label="Screenshot placeholder: Available Software — app details page (version 2)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="1.6"/></svg><strong>Screenshot to capture</strong><span>Available Software — app details page (version 2)</span><code>v2/assets/img/available-software-detail.png</code></div>
+          </div>
+          <div class="showcase-body">
+            <h3>Available Software</h3>
+            <p>A standalone window app that gives users a self-service software catalog and a full view of every app under patcher management.</p>
+            <ul class="showcase-list">
+              <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Optional titles users can install on demand, IT-configured</li>
+              <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every managed app, with status, installed → available version, and history</li>
+              <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>An Activity pane showing what's installing and what's queued</li>
+              <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><code>tpp://</code> links that open straight to a pane or an app</li>
+            </ul>
+            <a class="showcase-link" href="docs/available-software.html">Available Software docs →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="action-grid">
+        <div class="action-copy">
+          <span class="eyebrow">User prompts &amp; deferrals</span>
+          <h3 style="margin-top:10px; font-size:26px;">Informed, not interrupted</h3>
+          <p>In version 2, every window is drawn by Third Party Patcher's own PatcherNotifier, running in the user's session — swiftDialog is no longer needed. Progress windows appear during Scan, Check, and Stage when a user starts them; before Apply, one window lists every pending update so users can install some now and defer the rest.</p>
+          <p>Focus/DND detection silently defers without counting against the user, so a meeting or presentation never pushes someone toward a deadline unfairly.</p>
+          <table class="threshold-table">
+            <tr><th>Threshold</th><th>Default</th><th>Behavior</th></tr>
+            <tr><td>Focus deadline</td><td>4 days</td><td>Focus/DND no longer silently defers</td></tr>
+            <tr><td>Hard deadline</td><td>10 days</td><td>Defer button removed; update applies unconditionally</td></tr>
+          </table>
+          <a class="showcase-link" href="docs/user-prompts.html" style="margin-top:20px;">User Prompts docs →</a>
+        </div>
+        <div class="action-shots">
+          <figure>
+            <div class="shot-placeholder" role="img" aria-label="Screenshot placeholder: Apply progress window"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="1.6"/></svg><strong>Screenshot to capture</strong><span>Apply progress window</span><code>v2/assets/img/prompts-apply-progress.gif</code></div>
+            <figcaption>Apply progress</figcaption>
+          </figure>
+          <figure>
+            <div class="shot-placeholder" role="img" aria-label="Screenshot placeholder: Deferral window with per-app checkboxes"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="1.6"/></svg><strong>Screenshot to capture</strong><span>Deferral window with per-app checkboxes</span><code>v2/assets/img/prompts-deferral.gif</code></div>
+            <figcaption>Per-app deferral</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>Everything a fleet-scale patching tool needs</h2>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7l8-4 8 4v10l-8 4-8-4V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 7l8 4 8-4M12 11v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3>MDM-agnostic</h3>
+          <p>Works with Jamf Pro, Intune, or any MDM that can deploy a package and a configuration profile — no vendor lock-in.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Installomator-powered</h3>
+          <p>Updates are driven by community-maintained Installomator label files, downloaded and kept current automatically.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16v4H4V5Zm0 6h10v8H4v-8Zm12 2h4v6h-4v-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3>Managed &amp; custom labels</h3>
+          <p>Supply your own Installomator-compatible label files to override existing labels or support internal apps.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 12.5l1.8 1.8 3.2-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Self-service catalog</h3>
+          <p>Let users install approved optional software on demand from the Available Software app.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8v5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3>Deferral &amp; deadlines</h3>
+          <p>Configurable defer options with Focus/DND awareness and two-tier deadline enforcement.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12h6M9 16h6M9 8h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3>Compliance reporting</h3>
+          <p><code>patcherreport</code> generates summary, pending, recent, broken, deferral, removal and rollback reports from local state — no <code>sudo</code> required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Requirements &amp; installation</span>
+        <h2>Deploy in minutes via MDM</h2>
+        <p>Distribute the signed and notarized <code>.pkg</code> through your MDM. It installs the command-line tools, three apps, and the LaunchDaemon, then loads the daemon immediately.</p>
+      </div>
+
+      <div class="install-grid">
+        <div>
+          <ul class="req-list">
+            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong style="color:var(--text)">macOS 15 Sequoia</strong> or later</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nothing else to install — prompts and notifications are built in</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Network access to GitHub for Installomator label updates and app downloads</span></li>
+          </ul>
+
+          <table class="binaries-table">
+            <tr><th>Component</th><th>Purpose</th></tr>
+            <tr><td><code>patcher</code></td><td>Runs individual patching phases on demand</td></tr>
+            <tr><td><code>patcherscheduler</code></td><td>Daemon entrypoint; also provides a status subcommand</td></tr>
+            <tr><td><code>patcherreport</code></td><td>Generates patch compliance reports</td></tr>
+            <tr><td><code>tpp-uninstall</code></td><td>Removes everything the package installs</td></tr>
+            <tr><td><code>PatcherMenu.app</code></td><td>Menu bar status, Run Now, and install-now</td></tr>
+            <tr><td><code>Available Software.app</code></td><td>Self-service catalog and management view</td></tr>
+            <tr><td><code>PatcherNotifier.app</code></td><td>Draws all prompts, progress windows, and notifications</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="code-block"><span class="comment"># Preferences are managed via the com.gilburns.patcher domain</span>
+<span class="comment"># MDM configuration profile (preferred):</span>
+<span class="path">/Library/Managed Preferences/com.gilburns.patcher.plist</span>
+
+<span class="comment"># Local override:</span>
+<span class="path">/Library/Preferences/com.gilburns.patcher.plist</span>
+
+<span class="comment"># Custom / override Installomator labels:</span>
+<span class="path">/Library/Application Support/Patcher/Managed/Labels/</span>
+
+<span class="comment"># Uninstall:</span>
+<span class="path">sudo /usr/local/bin/tpp/tpp-uninstall</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="docs" style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Documentation</span>
+        <h2>Version 2 IT-admin docs</h2>
+        <p>Written alongside the code and subject to change until release.</p>
+      </div>
+
+      <div class="docs-grid">
+        <a class="doc-card" href="docs/index.html">Overview <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/installation.html">Installation <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/how-it-works.html">How It Works <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/scheduling.html">Scheduling <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/user-prompts.html">User Prompts <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/deferral-and-deadlines.html">Deferral &amp; Deadlines <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/patchermenu.html">PatcherMenu <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/available-software.html">Available Software <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/branding-and-customization.html">Branding &amp; Customization <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/app-removal.html">App Removal <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/rollback.html">Rollback <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/command-line-reference.html">Command-Line Reference <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/preference-keys.html">Preference Keys <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/installomator-integration.html">Installomator Integration <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/managed-labels.html">Managed Labels <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/reporting.html">Reporting <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/logs-and-troubleshooting.html">Logs &amp; Troubleshooting <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="doc-card" href="docs/contributing.html">Contributing <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Version 2 is coming soon</h2>
+      <p>Until then, the current release is free, open source, and ready to deploy via your MDM of choice.</p>
+      <div class="hero-actions">
+        <a class="button primary large" href="https://github.com/gilburns/Third-Party-Patcher/releases/latest">Download the current release</a>
+        <a class="button secondary large" href="https://github.com/gilburns/Third-Party-Patcher">Star on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden>
+  <button class="lightbox-close" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" style="width:24px;height:24px;">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M12 3v11.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M7.5 10.5 12 15l4.5-4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span>© <span id="year"></span> Gil Burns · Third Party Patcher is released under the <a href="https://github.com/gilburns/Third-Party-Patcher/blob/main/LICENSE">MIT License</a></span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/gilburns/Third-Party-Patcher">GitHub</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="https://github.com/gilburns/Third-Party-Patcher/releases">Releases</a>
+      <a href="https://installomatortracker.org">Update Tracker</a>
+      <a href="https://github.com/gilburns/Third-Party-Patcher/issues">Issues</a>
+      <a href="docs/contributing.html">Contributing</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
