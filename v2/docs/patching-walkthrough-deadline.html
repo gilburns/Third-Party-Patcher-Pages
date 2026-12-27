@@ -319,18 +319,21 @@
 </ul>
 <p>Once Focus clears, the normal deferral prompt appears. The user defers 24 hours.</p>
 <hr />
-<h2 id="day-4--focus-deadline-reached">Day 4 — Focus Deadline Reached<a class="heading-anchor" href="#day-4--focus-deadline-reached" aria-label="Link to this section">#</a></h2>
-<p>At Day 4, <code>DeadlineDaysFocus</code> (4 days) is reached. From this point:</p>
+<h2 id="day-4--another-deferral">Day 4 — Another Deferral<a class="heading-anchor" href="#day-4--another-deferral" aria-label="Link to this section">#</a></h2>
+<p>The prompt appears as usual (Days pending: 3 · User deferrals: 4). Focus would still auto-defer it today. The user defers 24 hours.</p>
+<hr />
+<h2 id="day-5--focus-deadline-reached">Day 5 — Focus Deadline Reached<a class="heading-anchor" href="#day-5--focus-deadline-reached" aria-label="Link to this section">#</a></h2>
+<p>At Day 5, the updates have been pending for 4 days and <code>DeadlineDaysFocus</code> (4 days) is reached. From this point:</p>
 <ul>
 <li><strong>Focus/DND is ignored.</strong> Apply runs and shows the prompt even if the user has Focus active.</li>
 <li>The user can still click <strong>Defer All</strong> — the hard deadline has not been reached yet.</li>
 </ul>
-<p><strong>What the user sees:</strong> The prompt is the same, but it will appear even during Focus or DND.</p>
+<p><strong>What the user sees:</strong> The prompt is the same (Days pending: 4 · User deferrals: 5), but it will appear even during Focus or DND.</p>
 <blockquote>
 <p><strong>In this example:</strong> The user sees the prompt mid-afternoon and defers 24 hours.</p>
 </blockquote>
 <hr />
-<h2 id="days-510--continued-deferrals">Days 5–10 — Continued Deferrals<a class="heading-anchor" href="#days-510--continued-deferrals" aria-label="Link to this section">#</a></h2>
+<h2 id="days-610--continued-deferrals">Days 6–10 — Continued Deferrals<a class="heading-anchor" href="#days-610--continued-deferrals" aria-label="Link to this section">#</a></h2>
 <p>The user continues to defer once per day with <strong>Defer All</strong>. Each time the prompt appears with the updated counts:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -342,13 +345,13 @@
 </thead>
 <tbody>
 <tr>
-<td>Day 5</td>
-<td>Days pending: 4 · User deferrals: 5</td>
+<td>Day 6</td>
+<td>Days pending: 5 · User deferrals: 6</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
-<td>Day 7</td>
-<td>Days pending: 6 · User deferrals: 7</td>
+<td>Day 8</td>
+<td>Days pending: 7 · User deferrals: 8</td>
 <td>Defers 24 hrs</td>
 </tr>
 <tr>
@@ -485,7 +488,8 @@
 <pre><code>Day  1  ─── Updates found and staged ──────────────────────── [First prompt: user defers]
 Day  2  ─────────────────────────────────────────────────────── [Prompt: user defers]
 Day  3  ─────────────────────────── Focus active ──────────── [Auto-deferred, then user defers]
-Day  4  ─── Focus deadline ──────────────────────────────────── [Prompt shown despite Focus: user defers]
+Day  4  ─────────────────────────────────────────────────────── [Prompt: user defers]
+Day  5  ─── Focus deadline ──────────────────────────────────── [Prompt shown despite Focus: user defers]
           ...
 Day 11  ─── Hard deadline ──────────────────────────────────── [Defer All gone: install required]
 </code></pre>
@@ -503,8 +507,9 @@ Day 11  ─── Hard deadline ────────────────
 <li class="toc-l2"><a href="#day-1--first-prompt-user-defers">Day 1 — First Prompt (User Defers)</a></li>
 <li class="toc-l2"><a href="#day-2--second-prompt-user-defers-again">Day 2 — Second Prompt (User Defers Again)</a></li>
 <li class="toc-l2"><a href="#day-3--focus--do-not-disturb-active">Day 3 — Focus / Do Not Disturb Active</a></li>
-<li class="toc-l2"><a href="#day-4--focus-deadline-reached">Day 4 — Focus Deadline Reached</a></li>
-<li class="toc-l2"><a href="#days-510--continued-deferrals">Days 5–10 — Continued Deferrals</a></li>
+<li class="toc-l2"><a href="#day-4--another-deferral">Day 4 — Another Deferral</a></li>
+<li class="toc-l2"><a href="#day-5--focus-deadline-reached">Day 5 — Focus Deadline Reached</a></li>
+<li class="toc-l2"><a href="#days-610--continued-deferrals">Days 6–10 — Continued Deferrals</a></li>
 <li class="toc-l2"><a href="#day-11--hard-deadline">Day 11 — Hard Deadline</a></li>
 <li class="toc-l2"><a href="#what-installation-looks-like">What Installation Looks Like</a></li>
 <li class="toc-l2"><a href="#blocking-process-app-is-running-during-install">Blocking Process: App Is Running During Install</a></li>
